@@ -108,10 +108,13 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 ## Kirjoita speksi suoritettavana skenaariona
 
 ```gherkin
-Given asiakkaan korissa on kirja
-When  asiakas käyttää alennuskoodia SUMMER
-Then  korin summa pienenee 10 %
+Given kaupassa on alennuskoodit KEVAT (10 %) ja TALVI (25 %)
+And   asiakkaan korissa on 20 euron kirja
+When  asiakas käyttää koodia TALVI
+Then  korin summa on 15 euroa
 ```
+
+Muoto on Given–When–Then: lähtötilanne, tapahtuma, odotettu tulos. Tyyliä kutsutaan BDD:ksi (Behavior-Driven Development). Lue lisää: [GivenWhenThen](https://martinfowler.com/bliki/GivenWhenThen.html).
 
 **Speksi ja sen tarkistus ovat sama asia. Kun koodi poikkeaa speksistä, build menee rikki.**
 
@@ -245,4 +248,5 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 - Kent Beck: "80 % valmis palkanlaskenta on 0 % palkanlaskennasta"; havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Gojko Adzic, Birgitta Böckeler, Colin Eberhardt: Spec Kit -kokeilut, Farleyn tiivistämänä.
+- Martin Fowler: *GivenWhenThen*. <https://martinfowler.com/bliki/GivenWhenThen.html>
 - Thariq Shihipar: *Using Claude Code: The unreasonable effectiveness of HTML* (2026). <https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/>
