@@ -161,10 +161,7 @@ projekti/
 └── src/                             ← toteutus: agentti kirjoittaa
 ```
 
-- **Aja testit** komennoilla `npx vitest run` ja `npx playwright test`.
 - **Suojaa tarinat ja testit** agentin asetuksissa. Katso seuraava kalvo.
-
-Oikea esimerkki: [Ui24R-monitorisovelluksen käyttäjätarinat](https://github.com/ilkkamtk/ui24r-simple-aux-mixer/blob/main/docs/Ui24R-monitorisovellus.md#käyttäjätarinat)
 
 ---
 
