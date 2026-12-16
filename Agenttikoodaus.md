@@ -16,10 +16,9 @@ Lähteet: Addy Osmani, *How to write a good spec for AI agents* (2026) · Dave F
 
 ## Koodin tuottaminen ei ole enää pullonkaula
 
-| **+44 % koodia, +56 % katselmointiaikaa** | **80 % = 0 %** |
-|---|---|
-| Harvardin aineisto 655 yrityksestä (Chen & Stratton 2026): PR:iä ~36 % enemmän, ratkaistuja tehtäviä vain ~14 % enemmän. | 80 % valmis palkanlaskenta on käytännössä 0 % palkanlaskennasta (Kent Beck) |
-| Katselmointi on uusi pullonkaula. | Osittain toimiva järjestelmä ei ole käyttökelpoinen. |
+- **Koodia syntyy enemmän, valmista työtä ei juuri.** Agenttien kanssa koodia tulee 44 % enemmän. Valmiita tehtäviä tulee vain noin 14 % enemmän. (Harvard, Chen & Stratton 2026, 655 yritystä)
+- **Katselmointi on uusi pullonkaula.** PR odottaa ja on katselmoinnissa 56 % pidempään.
+- **Puolivalmis ei kelpaa.** 80 % valmis palkanlaskenta on käytännössä 0 % palkanlaskennasta (Kent Beck).
 
 **Uusi kysymys: kuinka nopeasti tiedät, että koodi toimii oikein?**
 
