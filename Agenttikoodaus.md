@@ -89,6 +89,24 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 ---
 
+## Skillsit: tietoa ja menettelyjä tarpeen mukaan
+
+**Ohjetiedosto ladataan aina. Skill ladataan vain, kun tehtävä sitä tarvitsee.**
+
+| Tyyppi | Esimerkki | Mitä agentti saa |
+|---|---|---|
+| **Valmis skill** | Chromen [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Ajantasaisen tiedon web-alustasta: mitä selaimet tukevat nyt. |
+| **Valmis skill** | Anthropicin [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Ohjeet omaleimaiseen visuaaliseen suunnitteluun: ei geneeristä mallipohjan ulkoasua. |
+| **Oma skill** | `tarinasta-testeiksi` | Projektin oman menettelyn: yksi testi per kriteeri, punainen ensin. |
+
+Valmiin skillin asennusohje on skillin omalla sivulla (linkit taulukossa). Oma skill on kansio, jossa on `SKILL.md`. VS Code löytää sen kansiosta `.github/skills/`, Claude Code kansiosta `.claude/skills/`.
+
+⚠️ **Valmis skill on vieraan kirjoittama ohje agentille.** Asenna vain tunnetuilta julkaisijoilta. Lue `SKILL.md` ennen käyttöä.
+
+**Skill on silti ohje, ei tarkistus.** Sääntö, jonka on pakko pitää, kuuluu lintiin tai testiin.
+
+---
+
 # Osa 2: Speksi
 
 **Miten kerrot, mitä haluat, niin että kone voi tarkistaa sen?**
@@ -354,4 +372,6 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 - Simon Willison: *Not all AI-assisted programming is vibe coding (but vibe coding rocks)* (2025). <https://simonwillison.net/2025/Mar/19/vibe-coding/>
 - Kent Beck: "80 % valmis palkanlaskenta on 0 % palkanlaskennasta"; havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
+- Google Chrome: *Modern Web Guidance*. <https://developer.chrome.com/docs/modern-web-guidance>
+- Anthropic: *frontend-design* (Agent Skill). <https://github.com/anthropics/skills/tree/main/skills/frontend-design>
 - Thariq Shihipar: *Using Claude Code: The unreasonable effectiveness of HTML* (2026). <https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/>
