@@ -7,8 +7,8 @@
 ## Tämän luennon jälkeen osaat
 
 1. **Antaa agentille oikean kontekstin.** Kirjoitat lyhyen ohjetiedoston ja asetat rajat.
-2. **Kirjoittaa suoritettavan speksin.** Kerrot testinä, mitä järjestelmän pitää tehdä.
-3. **Edetä pienin, todennetuin askelin.** Yksi skenaario kerrallaan: punainen, vihreä, commit.
+2. **Kirjoittaa käyttäjätarinan ja muuttaa sen testeiksi.** Kerrot tarinana, mitä järjestelmän pitää tehdä. Testit tarkistavat sen.
+3. **Edetä pienin, todennetuin askelin.** Yksi tarina kerrallaan: punainen, vihreä, commit.
 
 ---
 
@@ -40,7 +40,7 @@
 - **Speksin pitää olla suoritettava.** Speksi, jota ei ajeta, erkaantuu koodista.
 - **Ihminen omistaa hyväksymistestit.** Ne ovat totuuden lähde.
 - **Aseta selvät rajat.**
-- **Yksi tehtävä, yksi skenaario kerrallaan.**
+- **Yksi tarina kerrallaan.**
 
 ---
 
@@ -102,28 +102,48 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 ---
 
-## Kirjoita speksi suoritettavana skenaariona
+## Kirjoita speksi käyttäjätarinana
 
-```gherkin
-Given kaupassa on alennuskoodit KEVAT (10 %) ja TALVI (25 %)
-And   asiakkaan korissa on 20 euron kirja
-When  asiakas käyttää koodia TALVI
-Then  korin summa on 15 euroa
-```
+**Tarina 3: Alennuskoodi**
 
-Muoto on Given–When–Then: lähtötilanne, tapahtuma, odotettu tulos. Tyyliä kutsutaan BDD:ksi (Behavior-Driven Development). Lue lisää: [GivenWhenThen](https://martinfowler.com/bliki/GivenWhenThen.html).
+**Asiakkaana** haluan käyttää alennuskoodia, **jotta** saan ostokset halvemmalla.
 
-**Speksi ja sen tarkistus ovat sama asia. Kun koodi poikkeaa speksistä, build menee rikki.**
+**Hyväksymiskriteerit:**
+- Kun asiakas käyttää voimassa olevaa koodia, korin summasta vähennetään koodin prosentti.
+- Kun koodia ei ole olemassa, summa ei muutu ja käyttäjälle näytetään ohje: "Koodia ei löytynyt."
+- Koodikenttä hyväksyy pienet kirjaimet ja muuntaa ne isoiksi.
+- Yhteen ostokseen voi käyttää vain yhtä koodia.
 
-Huomaa, mitä puuttuu:
-- ei HTTP:tä
-- ei painikkeita
-- ei tietokantatauluja
-- ei luokkien nimiä
-
-**Kerro MITÄ, älä MITEN.** Speksi, joka kuvaa ratkaisun, on suunnitelma, ei speksi.
+**Kerro MITÄ, älä MITEN.** Kerro, mitä käyttäjä näkee ja kokee. Älä kerro, miten koodi on rakennettu: ei tietokantatauluja, ei luokkien nimiä.
 
 **MITEN ei katoa.** Pysyvät valinnat, kuten tietokanta ja kirjastot, kirjoitetaan ohjetiedostoon (`AGENTS.md`). Yhden ominaisuuden toteutus, kuten taulut ja kentät, sovitaan suunnitelmassa ennen koodia (työnkulun vaihe 3).
+
+---
+
+## Tarinasta testiksi
+
+**Jokaisesta hyväksymiskriteeristä tulee yksi testi.** Agentti luonnostelee testit. Sinä hyväksyt ne.
+
+```ts
+test('Tarina 3: voimassa oleva koodi vähentää koodin prosentin', async () => {
+  await luoAlennuskoodi('KEVAT', 10);
+  await luoAlennuskoodi('TALVI', 25);
+  await lisaaKoriin('Kirja', 20);
+
+  await kaytaKoodia('TALVI');
+
+  expect(await korinSumma()).toBe(15);
+});
+```
+
+**Tarkista ennen toteutusta:**
+1. Onko jokaisella kriteerillä oma testi? Testin nimi kertoo kriteerin.
+2. Tarkistaako testi sen, mitä kriteeri sanoo?
+3. Onko testi punainen?
+
+Kaksi koodia eri prosenteilla estää agenttia kovakoodaamasta yhtä koodia.
+
+**Omalla ajalla:** hyväksymiskriteerit voi kirjoittaa myös Given–When–Then-muodossa. Tyyliä kutsutaan BDD:ksi (Behavior-Driven Development). Lue Martin Fowlerin lyhyt artikkeli [GivenWhenThen](https://martinfowler.com/bliki/GivenWhenThen.html).
 
 ---
 
@@ -132,17 +152,43 @@ Huomaa, mitä puuttuu:
 ```text
 projekti/
 ├── AGENTS.md                        ← ohjetiedosto
-├── features/
-│   ├── alennuskoodi.feature         ← speksi: sinä kirjoitat
-│   └── steps/
-│       └── alennuskoodi.steps.ts    ← testikoodi: agentti kirjoittaa
+├── .claude/settings.json            ← agentin oikeudet
+├── docs/
+│   └── kayttajatarinat.md           ← tarinat: sinä kirjoitat
+├── tests/
+│   ├── alennuskoodi.test.ts         ← logiikka (Vitest): agentti luonnostelee, sinä hyväksyt
+│   └── e2e/alennuskoodi.spec.ts     ← käyttöliittymä (Playwright): agentti luonnostelee, sinä hyväksyt
 └── src/                             ← toteutus: agentti kirjoittaa
 ```
 
-- **Speksi** on `.feature`-tiedosto `features/`-kansiossa. Yksi tiedosto per ominaisuus.
-- **Step-määrittelyt** kytkevät Given-, When- ja Then-rivit koodiin. Agentti kirjoittaa ne. Sinä luet ne diffistä.
-- **Aja speksi** komennolla `npx cucumber-js`. Tulos on punainen tai vihreä.
-- **Suojaa speksi.** Kirjoita `AGENTS.md`:hen: "Älä koskaan muokkaa `.feature`-tiedostoja."
+- **Aja testit** komennoilla `npx vitest run` ja `npx playwright test`.
+- **Suojaa tarinat ja testit** agentin asetuksissa. Esimerkki Claude Codesta, `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": ["Edit(./docs/kayttajatarinat.md)"],
+    "ask": ["Edit(./tests/**)"]
+  }
+}
+```
+
+Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
+
+Oikea esimerkki: [Ui24R-monitorisovelluksen käyttäjätarinat](https://github.com/ilkkamtk/ui24r-simple-aux-mixer/blob/main/docs/Ui24R-monitorisovellus.md#käyttäjätarinat)
+
+---
+
+## Kaikkea ei voi testata automaattisesti
+
+| Kriteeri | Miten todennetaan |
+|---|---|
+| Koodi vähentää koodin prosentin. | Vitest |
+| Pienet kirjaimet muuttuvat isoiksi. | Vitest |
+| Väärästä koodista näytetään ohje. | Playwright, headless Chromium |
+| Alennus näkyy korissa selvästi. | Käsin, Todista-vaiheessa |
+
+**Mikä ei mene testiin, todistetaan käyttämällä sovellusta.**
 
 ---
 
@@ -150,7 +196,7 @@ projekti/
 
 | ❌ Koodi ensin, testit sitten | ✅ Testi ensin, koodi sitten |
 |---|---|
-| Agentti kirjoittaa koodin. Sitten se kirjoittaa testit koodista. Testit vahvistavat vain, että koodi tekee sen, mitä se jo tekee. | Sinä määrittelet tavoitteen testinä. Agentti kirjoittaa koodin, joka läpäisee testin. Testi mittaa, saitko sen, mitä halusit. |
+| Agentti kirjoittaa koodin. Sitten se kirjoittaa testit koodista. Testit vahvistavat vain, että koodi tekee sen, mitä se jo tekee. | Sinä määrittelet tavoitteen tarinana. Agentti tekee siitä testit. Sinä hyväksyt ne ennen koodia. Testit mittaavat, saitko sen, mitä halusit. |
 
 **Tavoitteen pitää tulla sinulta, ei koodista.**
 
@@ -162,20 +208,20 @@ projekti/
 
 ---
 
-## Yksi skenaario kerrallaan
+## Yksi tarina kerrallaan
 
 ```text
-1. Kirjoita  →  2. Punainen  →  3. Suunnittele  →  4. Agentti  →  5. Vihreä  →  6. Todista
+1. Tarina  →  2. Testit  →  3. Suunnittele  →  4. Agentti  →  5. Vihreä  →  6. Todista
 ```
 
-1. **Kirjoita** yksi skenaario.
-2. **Punainen:** aja se. Näe sen epäonnistuvan.
-3. **Suunnittele:** agentti ehdottaa lukutilassa, miten se toteuttaa skenaarion: tietokannan rakenne, rajapinnat, tiedostot. Sinä korjaat ja hyväksyt suunnitelman.
-4. **Agentti:** pyydä agenttia toteuttamaan suunnitelma ja läpäisemään skenaario.
+1. **Tarina:** kirjoita yksi tarina ja sen hyväksymiskriteerit.
+2. **Testit:** agentti luonnostelee testit kriteereistä. Sinä hyväksyt ne. Aja ne ja näe ne punaisina.
+3. **Suunnittele:** agentti ehdottaa lukutilassa, miten se toteuttaa tarinan: tietokannan rakenne, rajapinnat, tiedostot. Sinä korjaat ja hyväksyt suunnitelman.
+4. **Agentti:** pyydä agenttia toteuttamaan suunnitelma ja läpäisemään testit.
 5. **Vihreä:** aja kaikki testit.
 6. **Todista:** agentti ajaa sovelluksen ja käyttää sitä kuten käyttäjä. Se näyttää kuvakaappauksen tai komennon tulosteen. Sitten sinä katsot diffin ja committaat.
 
-**Valmis tarkoittaa todistettua, ei agentin sanomaa.**
+**Valmis tarkoittaa todistettua, ei agentin sanomaa.** Jos tarina on iso, toteuta yksi kriteeri kerrallaan.
 
 **Miksi punainen ensin?** Epäonnistuva testi todistaa, että speksi pystyy huomaamaan väärän vastauksen. Testi, joka on aina vihreä, ei todista mitään.
 
@@ -188,6 +234,29 @@ projekti/
 1. Pidä hyväksymistestit paikassa, jota agentti ei voi muokata.
 2. Käsittele jokainen testin muutos sopimuksen muutoksena. Ihminen hyväksyy sen.
 3. Agentti saa luonnostella testejä. Testi on speksi vasta, kun ihminen hyväksyy sen.
+
+**Varmista CI:ssä.** Agentin asetukset eivät estä kaikkea. CI hylkää pull requestin, jos tarinat tai testit muuttuvat ilman `speksimuutos`-tunnistetta. Sinä lisäät tunnisteen, kun olet hyväksynyt muutoksen.
+
+```yaml
+# .github/workflows/speksi.yml
+name: Speksin suojaus
+on:
+  pull_request:
+    types: [opened, synchronize, labeled, unlabeled]
+jobs:
+  tarkista:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'speksimuutos') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          if git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -E '^(docs/kayttajatarinat\.md|tests/)'; then
+            echo "Speksi muuttui. Lisää tunniste speksimuutos, kun olet hyväksynyt muutoksen."
+            exit 1
+          fi
+```
 
 ---
 
@@ -208,7 +277,7 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 **Pidä askeleet pieninä**
 - 3 000 riviä epämääräisestä ohjeesta on yksi iso askel.
 - Pienestä askeleesta huomaat virheen, kun sen korjaaminen on vielä halpaa.
-- Committaa jokaisen skenaarion jälkeen.
+- Committaa jokaisen tarinan tai kriteerin jälkeen.
 
 **Lue koodia riskin mukaan**
 - Suoritettava speksi tekee lukemisesta valinnan, ei pakkoa.
@@ -239,7 +308,7 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 | Kerros | Luonne | Sisältö |
 |---|---|---|
 | **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, rakenne, tyyli, rajat. |
-| **2. Hyväksymisskenaariot** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. |
+| **2. Tarinat ja hyväksymistestit** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. |
 | **3. Suunnitelma** | Kertakäyttöinen | Yhden featuren muistiinpano. Ei ylläpidetä, joten se ei vanhene. |
 | **4. Automaattiset tarkistukset** | Kasvaa jokaisesta korjauksesta | Lint, tyypit, testit, hookit. |
 
@@ -247,7 +316,7 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 
 ## Muista nämä viisi
 
-1. Kirjoita testi, ennen kuin agentti kirjoittaa koodin.
+1. Hyväksy testit, ennen kuin agentti kirjoittaa koodin.
 2. Näe testi punaisena, ennen kuin hyväksyt vihreän.
 3. Kun korjaat saman virheen toisen kerran, tee siitä testi.
 4. Älä anna agentin muokata hyväksymistestejä.
