@@ -143,7 +143,7 @@ test('Tarina 3: voimassa oleva koodi vähentää koodin prosentin', async () => 
 
 Kaksi koodia eri prosenteilla estää agenttia kovakoodaamasta yhtä koodia.
 
-**Omalla ajalla:** hyväksymiskriteerit voi kirjoittaa myös Given–When–Then-muodossa. Tyyliä kutsutaan BDD:ksi (Behavior-Driven Development). Lue Martin Fowlerin lyhyt artikkeli [GivenWhenThen](https://martinfowler.com/bliki/GivenWhenThen.html).
+**Omalla ajalla:** hyväksymiskriteerit voi kirjoittaa myös Given–When–Then-muodossa. Tyyliä kutsutaan BDD:ksi (Behavior-Driven Development). Katso Dave Farleyn video: [I Said This Years Ago: Why Prompting AI Code Fails](https://www.youtube.com/watch?v=EkH_uoybj8k).
 
 ---
 
@@ -335,5 +335,4 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 - Simon Willison: *Not all AI-assisted programming is vibe coding (but vibe coding rocks)* (2025). <https://simonwillison.net/2025/Mar/19/vibe-coding/>
 - Kent Beck: "80 % valmis palkanlaskenta on 0 % palkanlaskennasta"; havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
-- Martin Fowler: *GivenWhenThen*. <https://martinfowler.com/bliki/GivenWhenThen.html>
 - Thariq Shihipar: *Using Claude Code: The unreasonable effectiveness of HTML* (2026). <https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/>
