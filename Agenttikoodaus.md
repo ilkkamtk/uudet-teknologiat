@@ -16,10 +16,10 @@ Lähteet: Addy Osmani, *How to write a good spec for AI agents* (2026) · Dave F
 
 ## Koodin tuottaminen ei ole enää pullonkaula
 
-| **12 000** | **80 % = 0 %** |
+| **+44 % koodia, +56 % katselmointiaikaa** | **80 % = 0 %** |
 |---|---|
-| riviä koodia päivässä agenttien kanssa (Steve Yegge) | 80 % valmis palkanlaskenta on käytännössä 0 % palkanlaskennasta (Kent Beck) |
-| Kukaan ei pysty katselmoimaan tätä määrää huolellisesti. | Osittain toimiva järjestelmä ei ole käyttökelpoinen. |
+| Harvardin aineisto 655 yrityksestä (Chen & Stratton 2026): PR:iä ~36 % enemmän, ratkaistuja tehtäviä vain ~14 % enemmän. | 80 % valmis palkanlaskenta on käytännössä 0 % palkanlaskennasta (Kent Beck) |
+| Katselmointi on uusi pullonkaula. | Osittain toimiva järjestelmä ei ole käyttökelpoinen. |
 
 **Uusi kysymys: kuinka nopeasti tiedät, että koodi toimii oikein?**
 
@@ -67,8 +67,8 @@ Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Kuusi aluetta:
 
 | Alue | Sisältö |
 |---|---|
-| **Komennot** | Miten asennat, ajat ja buildaat. |
-| **Testaus** | Miten ajat testit. Mitä testataan. |
+| **Komennot** | Miten asennat, ajat, buildaat ja lintaat. |
+| **Testaus** | Miten ajat testit, lintterit ja tyyppitarkistuksen. Mitä testataan. |
 | **Rakenne** | Missä mikin koodi on. |
 | **Koodityyli** | Nimeäminen, muotoilu, kirjastojen tarkat versiot. |
 | **Git** | Haarat, commit-viestit, PR:t. |
@@ -81,7 +81,10 @@ Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Kuusi aluetta:
 | ✅ Aina | ❓ Kysy ensin | ❌ Ei koskaan |
 |---|---|---|
 | Aja testit ennen committia. | Lisää uusi riippuvuus. | Committaa salaisuuksia tai avaimia. |
-| Noudata projektin koodityyliä. | Muuta tietokannan skeemaa. | Muokkaa hyväksymistestejä. |
+| Noudata projektin koodityyliä. | Tietokantamigraatio. | Muokkaa hyväksymistestejä. |
+| Kaikki, minkä `git revert` korjaa. | Tuotantojulkaisu. | Poista dataa. `git push --force`. Lähetä viestejä. |
+
+**Yksisuuntainen vai kaksisuuntainen ovi?** Jos `git revert` ei peru tekoa, agentti kysyy ensin.
 
 GitHubin analyysissä yleisin hyödyllinen raja oli: älä koskaan committaa salaisuuksia.
 
@@ -152,14 +155,16 @@ Huomaa, mitä puuttuu:
 ## Yksi skenaario kerrallaan
 
 ```text
-1. Kirjoita  →  2. Punainen  →  3. Agentti  →  4. Vihreä  →  5. Tarkista
+1. Kirjoita  →  2. Punainen  →  3. Agentti  →  4. Vihreä  →  5. Todista
 ```
 
 1. **Kirjoita** yksi skenaario.
 2. **Punainen:** aja se. Näe sen epäonnistuvan.
 3. **Agentti:** pyydä agenttia läpäisemään se.
 4. **Vihreä:** aja kaikki testit.
-5. **Tarkista:** katso diff. Committaa.
+5. **Todista:** agentti ajaa sovelluksen ja käyttää sitä kuten käyttäjä. Se näyttää kuvakaappauksen tai komennon tulosteen. Sitten sinä katsot diffin ja committaat.
+
+**Valmis tarkoittaa todistettua, ei agentin sanomaa.**
 
 **Miksi punainen ensin?** Epäonnistuva testi todistaa, että speksi pystyy huomaamaan väärän vastauksen. Testi, joka on aina vihreä, ei todista mitään.
 
@@ -176,6 +181,20 @@ Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 
 ---
 
+## Muuta toistuva korjaus tarkistukseksi
+
+| ❌ Rivi ohjetiedostoon | ✅ Lint-sääntö, tyyppi tai testi |
+|---|---|
+| "Älä käytä any-tyyppiä." Agentti voi lukea sen ja ohittaa sen. | Lint-sääntö `no-explicit-any`. Build menee punaiselle. |
+
+**Sääntö:** kun korjaat agenttia samasta asiasta toisen kerran, pyydä sitä kirjoittamaan testi tai lint-sääntö.
+
+Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testissä: punainen ensin.
+
+Lähde: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer CODE 2026.
+
+---
+
 ## Pienet askeleet ja koodin lukeminen
 
 **Pidä askeleet pieninä**
@@ -186,6 +205,7 @@ Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 **Lue koodia riskin mukaan**
 - Suoritettava speksi tekee lukemisesta valinnan, ei pakkoa.
 - Lue tarkemmin, kun riski on suuri.
+- Lue tarkimmin se, mitä ei voi perua: migraatiot, poistot, julkaisut.
 - Älä committaa koodia, jota et osaa selittää (Simon Willison).
 
 ---
@@ -199,17 +219,21 @@ Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 | **Arkkitehtuuri** | Pysyykö rakenne selkeänä, kun koodi kasvaa? |
 | **Ylläpidettävyys** | Ymmärtääkö joku tämän koodin vuoden päästä? |
 
-**Täydennä:** rajat ohjetiedostoon, katselmointi ihmiselle, mutaatiotestaus testien aukkojen löytämiseen.
+**Täydennä**
+1. **Deterministiset tarkistukset ensin:** lintterit, tyyppitarkistus, kääntäjä. Mutaatiotestaus löytää testien aukot.
+2. **Erillinen arvioija:** tuore konteksti, eli uusi sessio tai toinen malli. Agentit arvioivat omaa työtään liian myönteisesti (Anthropic 2026). LLM-katselmointi täydentää tarkistuksia, ei korvaa niitä.
+3. **Rajat** ohjetiedostoon, **katselmointi** ihmiselle.
 
 ---
 
-## Yhteenveto: kolme kerrosta
+## Yhteenveto: neljä kerrosta
 
 | Kerros | Luonne | Sisältö |
 |---|---|---|
 | **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, rakenne, tyyli, rajat. (Osmani) |
 | **2. Hyväksymisskenaariot** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. (Farley) |
 | **3. Suunnitelma** | Kertakäyttöinen | Yhden featuren muistiinpano. Ei ylläpidetä, joten se ei vanhene. |
+| **4. Automaattiset tarkistukset** | Kasvaa jokaisesta korjauksesta | Lint, tyypit, testit, hookit. |
 
 ---
 
@@ -217,7 +241,7 @@ Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 
 1. Kirjoita testi ennen kuin agentti kirjoittaa koodin.
 2. Näe testi punaisena ennen kuin hyväksyt vihreän.
-3. Anna yksi tehtävä kerrallaan.
+3. Kun korjaat saman virheen toisen kerran, tee siitä testi.
 4. Älä anna agentin muokata hyväksymistestejä.
 5. Älä committaa koodia, jota et osaa selittää.
 
@@ -227,3 +251,6 @@ Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 
 - Addy Osmani: *How to write a good spec for AI agents* (2026). <https://addyosmani.com/blog/good-spec/>
 - Dave Farley: *I Said This Years Ago: Why Prompting AI Code Fails (And What Works)*. Modern Software Engineering, YouTube, 2026. <https://www.youtube.com/watch?v=EkH_uoybj8k>
+- Lauren Tan: *All Code Is Slop (Except Mine)*. AI Engineer CODE 2026 (puhe).
+- Anthropic: *Harness design for long-running application development* (2026). <https://www.anthropic.com/engineering/harness-design-long-running-apps>
+- Fiona Chen & James Stratton (Harvard): *Artificial Intelligence in the Firm: Bottlenecks in Software Production*. Työpaperi, versio 19.11.2026. <https://fion.ac/jellyfish.pdf>
