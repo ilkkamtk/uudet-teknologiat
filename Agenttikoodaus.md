@@ -109,7 +109,7 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 **Asiakkaana** haluan käyttää alennuskoodia, **jotta** saan ostokset halvemmalla.
 
 **Hyväksymiskriteerit:**
-- Kun asiakas käyttää voimassa olevaa koodia, korin summasta vähennetään koodin prosentti.
+- Kun asiakas käyttää voimassa olevaa koodia, korin summa pienenee alennusprosentin verran.
 - Kun koodia ei ole olemassa, summa ei muutu ja käyttäjälle näytetään ohje: "Koodia ei löytynyt."
 - Koodikenttä hyväksyy pienet kirjaimet ja muuntaa ne isoiksi.
 - Yhteen ostokseen voi käyttää vain yhtä koodia.
@@ -125,7 +125,7 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 **Jokaisesta hyväksymiskriteeristä tulee yksi testi.** Agentti luonnostelee testit. Sinä hyväksyt ne.
 
 ```ts
-test('Tarina 3: voimassa oleva koodi vähentää koodin prosentin', async () => {
+test('Tarina 3: summa pienenee alennusprosentin verran', async () => {
   await luoAlennuskoodi('KEVAT', 10);
   await luoAlennuskoodi('TALVI', 25);
   await lisaaKoriin('Kirja', 20);
@@ -141,7 +141,7 @@ test('Tarina 3: voimassa oleva koodi vähentää koodin prosentin', async () => 
 2. Tarkistaako testi sen, mitä kriteeri sanoo?
 3. Onko testi punainen?
 
-Kaksi koodia eri prosenteilla estää agenttia kovakoodaamasta yhtä koodia.
+Kaksi alennuskoodia eri prosenteilla estää agenttia kovakoodaamasta yhtä niistä.
 
 **Omalla ajalla:** hyväksymiskriteerit voi kirjoittaa myös Given–When–Then-muodossa. Tyyliä kutsutaan BDD:ksi (Behavior-Driven Development). Katso Dave Farleyn video: [I Said This Years Ago: Why Prompting AI Code Fails](https://www.youtube.com/watch?v=EkH_uoybj8k).
 
@@ -201,7 +201,7 @@ Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
 
 | Kriteeri | Miten todennetaan |
 |---|---|
-| Koodi vähentää koodin prosentin. | Vitest |
+| Summa pienenee alennusprosentin verran. | Vitest |
 | Pienet kirjaimet muuttuvat isoiksi. | Vitest |
 | Väärästä koodista näytetään ohje. | Playwright, headless Chromium |
 | Alennus näkyy korissa selvästi. | Käsin, Todista-vaiheessa |
