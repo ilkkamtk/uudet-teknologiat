@@ -97,7 +97,7 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 |---|---|---|
 | **Valmis skill** | Chromen [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Ajantasaisen tiedon web-alustasta: mitä selaimet tukevat nyt. |
 | **Valmis skill** | Anthropicin [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Ohjeet omaleimaiseen visuaaliseen suunnitteluun: ei geneeristä mallipohjan ulkoasua. |
-| **Oma skill** | `tarinasta-testeiksi` | Projektin oman menettelyn: yksi testi per kriteeri, punainen ensin. |
+| **Oma skill** | [tarinasta-testeiksi](skills/tarinasta-testeiksi/SKILL.md) | Projektin oman menettelyn: yksi testi per kriteeri, punainen ensin. |
 
 Valmiin skillin asennusohje on skillin omalla sivulla (linkit taulukossa). Oma skill on kansio, jossa on `SKILL.md`. VS Code löytää sen kansiosta `.github/skills/`, Claude Code kansiosta `.claude/skills/`.
 
