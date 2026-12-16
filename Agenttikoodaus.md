@@ -126,6 +126,8 @@ Huomaa, mitä puuttuu:
 
 **Kerro MITÄ, älä MITEN.** Speksi, joka kuvaa ratkaisun, on suunnitelma, ei speksi.
 
+**MITEN ei katoa.** Se kuuluu suunnitelmaan. Esimerkiksi tietokannan rakenteen päätät tai hyväksyt sinä, ennen kuin agentti koodaa.
+
 ---
 
 ## Kirjoita testi ennen koodia, ei jälkeen
