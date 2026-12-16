@@ -83,7 +83,7 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 - **Anna yksi tehtävä kerrallaan.** Monta vaatimusta yhtä aikaa heikentää noudattamista.
 - **Anna vain tarvittava osa speksistä.** Iso speksi kuormittaa mallin huomiota.
-- **Suunnittele ennen koodia.** Käytä lukutilaa, esimerkiksi Plan Mode. Tarkista suunnitelma.
+- **Suunnittele ennen koodia.** Käytä lukutilaa, esimerkiksi Plan Mode. Tarkista suunnitelma. Pyydä pitkä suunnitelma HTML-sivuna, niin luet sen oikeasti.
 - **Aloita uusi istunto isolle featurelle.** Vanha keskustelu sotkee uutta tehtävää.
 
 ---
@@ -94,9 +94,9 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 ---
 
-## Pelkkä markdown-speksi ei riitä
+## Pelkkä tekstispeksi ei riitä
 
-- **Agentti ei noudata kaikkea.** Ohjeet, templatet ja tarkistuslistat eivät takaa, että agentti noudattaa niitä.
+- **Agentti ei noudata kaikkea.** Ohjeet, templatet ja tarkistuslistat eivät takaa, että agentti noudattaa niitä. Ei markdownina eikä HTML:nä.
 - **Mikään ei mene punaiselle.** Agentti voi tehdä väärin. Se ei tiedä sitä, eikä kerro sitä.
 - **Speksi erkaantuu koodista.** Kun koodi muuttuu, teksti vanhenee. Kukaan ei huomaa sitä.
 
@@ -245,3 +245,4 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 - Kent Beck: "80 % valmis palkanlaskenta on 0 % palkanlaskennasta"; havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Gojko Adzic, Birgitta Böckeler, Colin Eberhardt: Spec Kit -kokeilut, Farleyn tiivistämänä.
+- Thariq Shihipar: *Using Claude Code: The unreasonable effectiveness of HTML* (2026). <https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/>
