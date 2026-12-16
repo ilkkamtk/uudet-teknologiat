@@ -127,6 +127,25 @@ Huomaa, mitä puuttuu:
 
 ---
 
+## Mihin speksi kirjoitetaan
+
+```text
+projekti/
+├── AGENTS.md                        ← ohjetiedosto
+├── features/
+│   ├── alennuskoodi.feature         ← speksi: sinä kirjoitat
+│   └── steps/
+│       └── alennuskoodi.steps.ts    ← testikoodi: agentti kirjoittaa
+└── src/                             ← toteutus: agentti kirjoittaa
+```
+
+- **Speksi** on `.feature`-tiedosto `features/`-kansiossa. Yksi tiedosto per ominaisuus.
+- **Step-määrittelyt** kytkevät Given-, When- ja Then-rivit koodiin. Agentti kirjoittaa ne. Sinä luet ne diffistä.
+- **Aja speksi** komennolla `npx cucumber-js`. Tulos on punainen tai vihreä.
+- **Suojaa speksi.** Kirjoita `AGENTS.md`:hen: "Älä koskaan muokkaa `.feature`-tiedostoja."
+
+---
+
 ## Kirjoita testi ennen koodia, ei jälkeen
 
 | ❌ Koodi ensin, testit sitten | ✅ Testi ensin, koodi sitten |
