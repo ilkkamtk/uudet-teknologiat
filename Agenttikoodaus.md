@@ -152,7 +152,7 @@ Kaksi koodia eri prosenteilla estää agenttia kovakoodaamasta yhtä koodia.
 ```text
 projekti/
 ├── AGENTS.md                        ← ohjetiedosto
-├── .claude/settings.json            ← agentin oikeudet
+├── .vscode/settings.json            ← agentin oikeudet (VS Code)
 ├── docs/
 │   └── kayttajatarinat.md           ← tarinat: sinä kirjoitat
 ├── tests/
@@ -162,7 +162,28 @@ projekti/
 ```
 
 - **Aja testit** komennoilla `npx vitest run` ja `npx playwright test`.
-- **Suojaa tarinat ja testit** agentin asetuksissa. Esimerkki Claude Codesta, `.claude/settings.json`:
+- **Suojaa tarinat ja testit** agentin asetuksissa. Katso seuraava kalvo.
+
+Oikea esimerkki: [Ui24R-monitorisovelluksen käyttäjätarinat](https://github.com/ilkkamtk/ui24r-simple-aux-mixer/blob/main/docs/Ui24R-monitorisovellus.md#käyttäjätarinat)
+
+---
+
+## Suojaa tarinat ja testit agentin asetuksissa
+
+**VS Code ja Copilot:** `.vscode/settings.json`
+
+```json
+{
+  "chat.tools.edits.autoApprove": {
+    "**/docs/kayttajatarinat.md": false,
+    "**/tests/**": false
+  }
+}
+```
+
+Copilot kysyy luvan, ennen kuin se muokkaa tarinoita tai testejä. Muokkausta ei voi estää kokonaan.
+
+**Claude Code:** `.claude/settings.json`
 
 ```json
 {
@@ -175,7 +196,7 @@ projekti/
 
 Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
 
-Oikea esimerkki: [Ui24R-monitorisovelluksen käyttäjätarinat](https://github.com/ilkkamtk/ui24r-simple-aux-mixer/blob/main/docs/Ui24R-monitorisovellus.md#käyttäjätarinat)
+**Asetukset eivät riitä yksin.** Automaattinen hyväksyntä (esim. `/yolo`) ohittaa kyselyt, eivätkä asetukset estä terminaalikomentoja. Varmista CI:ssä (kalvo "Suojaa hyväksymistestit agentilta").
 
 ---
 
