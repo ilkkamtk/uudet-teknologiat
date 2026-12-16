@@ -22,7 +22,7 @@
 
 ---
 
-## Kolme vaikeaa ongelmaa pysyvät
+## Kolme vaikeaa ongelmaa pysyy
 
 | Ongelma | Tavoite | Miksi AI tekee siitä vaikeamman |
 |---|---|---|
@@ -37,7 +37,7 @@
 ## Hyvä speksi agentille
 
 - **Speksi on agentin konteksti.** Pidä se lyhyenä ja jäsenneltynä.
-- **Speksin pitää olla suoritettava.** Markdown-speksi erkaantuu koodista.
+- **Speksin pitää olla suoritettava.** Speksi, jota ei ajeta, erkaantuu koodista.
 - **Ihminen omistaa hyväksymistestit.** Ne ovat totuuden lähde.
 - **Aseta selvät rajat.**
 - **Yksi tehtävä, yksi skenaario kerrallaan.**
@@ -46,7 +46,7 @@
 
 # Osa 1: Konteksti
 
-**Mitä agentti tarvitsee tietää projektista?**
+**Mitä agentin tarvitsee tietää projektista?**
 
 ---
 
@@ -70,8 +70,8 @@ Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Kuusi aluetta:
 | ✅ Aina | ❓ Kysy ensin | ❌ Ei koskaan |
 |---|---|---|
 | Aja testit ennen committia. | Lisää uusi riippuvuus. | Committaa salaisuuksia tai avaimia. |
-| Noudata projektin koodityyliä. | Tietokantamigraatio. | Muokkaa hyväksymistestejä. |
-| Kaikki, minkä `git revert` korjaa. | Tuotantojulkaisu. | Poista dataa. `git push --force`. Lähetä viestejä. |
+| Noudata projektin koodityyliä. | Aja tietokantamigraatio. | Muokkaa hyväksymistestejä. |
+| Kaikki, minkä `git revert` korjaa. | Julkaise tuotantoon. | Poista dataa. `git push --force`. Lähetä viestejä. |
 
 **Yksisuuntainen vai kaksisuuntainen ovi?** Jos `git revert` ei peru tekoa, agentti kysyy ensin.
 
@@ -94,10 +94,10 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 ---
 
-## Pelkkä tekstispeksi ei riitä
+## Speksi, jota ei voi ajaa, ei riitä
 
 - **Agentti ei noudata kaikkea.** Ohjeet, templatet ja tarkistuslistat eivät takaa, että agentti noudattaa niitä. Ei markdownina eikä HTML:nä.
-- **Mikään ei mene punaiselle.** Agentti voi tehdä väärin. Se ei tiedä sitä, eikä kerro sitä.
+- **Mikään ei mene punaiselle.** Agentti voi tehdä väärin. Se ei tiedä sitä eikä kerro sitä.
 - **Speksi erkaantuu koodista.** Kun koodi muuttuu, teksti vanhenee. Kukaan ei huomaa sitä.
 
 > *Proosaspeksi on prompti, jossa on enemmän sanoja.*
@@ -207,7 +207,7 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 
 **Täydennä**
 1. **Deterministiset tarkistukset ensin:** lintterit, tyyppitarkistus, kääntäjä. Mutaatiotestaus löytää testien aukot.
-2. **Erillinen arvioija:** tuore konteksti, eli uusi sessio tai toinen malli. Agentit arvioivat omaa työtään liian myönteisesti. LLM-katselmointi täydentää tarkistuksia, ei korvaa niitä.
+2. **Erillinen arvioija:** tuore konteksti eli uusi sessio tai toinen malli. Agentit arvioivat omaa työtään liian myönteisesti. LLM-katselmointi täydentää tarkistuksia, ei korvaa niitä.
 3. **Rajat** ohjetiedostoon, **katselmointi** ihmiselle.
 
 ---
@@ -225,8 +225,8 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 
 ## Muista nämä viisi
 
-1. Kirjoita testi ennen kuin agentti kirjoittaa koodin.
-2. Näe testi punaisena ennen kuin hyväksyt vihreän.
+1. Kirjoita testi, ennen kuin agentti kirjoittaa koodin.
+2. Näe testi punaisena, ennen kuin hyväksyt vihreän.
 3. Kun korjaat saman virheen toisen kerran, tee siitä testi.
 4. Älä anna agentin muokata hyväksymistestejä.
 5. Älä committaa koodia, jota et osaa selittää.
