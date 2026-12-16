@@ -52,14 +52,15 @@
 
 ## Kirjoita agentille ohjetiedosto
 
-Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Kuusi aluetta:
+Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Seitsemän aluetta:
 
 | Alue | Sisältö |
 |---|---|
 | **Komennot** | Miten asennat, ajat, buildaat ja lintaat. |
 | **Testaus** | Miten ajat testit, lintterit ja tyyppitarkistuksen. Mitä testataan. |
+| **Tekniikka** | Kieli, tietokanta, kirjastot ja niiden tarkat versiot. Missä tietokannan rakenne on kuvattu. Nämä ovat pysyvät MITEN-päätökset. |
 | **Rakenne** | Missä mikin koodi on. |
-| **Koodityyli** | Nimeäminen, muotoilu, kirjastojen tarkat versiot. |
+| **Koodityyli** | Nimeäminen, muotoilu. |
 | **Git** | Haarat, commit-viestit, PR:t. |
 | **Rajat** | Mitä agentti ei saa tehdä. |
 
@@ -116,7 +117,7 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 **Kerro MITÄ, älä MITEN.** Kerro, mitä käyttäjä näkee ja kokee. Älä kerro, miten koodi on rakennettu: ei tietokantatauluja, ei luokkien nimiä.
 
-**MITEN ei katoa.** Pysyvät valinnat, kuten tietokanta ja kirjastot, kirjoitetaan ohjetiedostoon (`AGENTS.md`). Yhden ominaisuuden toteutus, kuten taulut ja kentät, sovitaan suunnitelmassa ennen koodia (työnkulun vaihe 3).
+**MITEN ei katoa.** Pysyvät valinnat, kuten tietokanta ja kirjastot, kirjoitetaan ohjetiedoston Tekniikka-kohtaan (`AGENTS.md`). Yhden ominaisuuden toteutus, kuten taulut ja kentät, sovitaan suunnitelmassa ennen koodia (työnkulun vaihe 3).
 
 ---
 
@@ -234,7 +235,7 @@ Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
 
 1. **Tarina:** kirjoita yksi tarina ja sen hyväksymiskriteerit.
 2. **Testit:** agentti luonnostelee testit kriteereistä. Sinä hyväksyt ne. Aja ne ja näe ne punaisina.
-3. **Suunnittele:** agentti ehdottaa lukutilassa, miten se toteuttaa tarinan: tietokannan rakenne, rajapinnat, tiedostot. Sinä korjaat ja hyväksyt suunnitelman.
+3. **Suunnittele (MITEN):** agentti ehdottaa lukutilassa, miten se toteuttaa tarinan: uudet tietokantataulut ja kentät, rajapinnat, tiedostot. Sinä korjaat ja hyväksyt suunnitelman. Pysyvät päätökset päivität `AGENTS.md`:hen.
 4. **Agentti:** pyydä agenttia toteuttamaan suunnitelma ja läpäisemään testit.
 5. **Vihreä:** aja kaikki testit.
 6. **Todista:** agentti ajaa sovelluksen ja käyttää sitä kuten käyttäjä. Se näyttää kuvakaappauksen tai komennon tulosteen. Sitten sinä katsot diffin ja committaat.
@@ -325,7 +326,7 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 
 | Kerros | Luonne | Sisältö |
 |---|---|---|
-| **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, rakenne, tyyli, rajat. |
+| **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, tekniikka, rakenne, tyyli, rajat. |
 | **2. Tarinat ja hyväksymistestit** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. |
 | **3. Suunnitelma** | Kertakäyttöinen | Yhden featuren muistiinpano. Ei ylläpidetä, joten se ei vanhene. |
 | **4. Automaattiset tarkistukset** | Kasvaa jokaisesta korjauksesta | Lint, tyypit, testit, hookit. |
