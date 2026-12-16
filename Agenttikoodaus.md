@@ -126,7 +126,7 @@ Huomaa, mitä puuttuu:
 
 **Kerro MITÄ, älä MITEN.** Speksi, joka kuvaa ratkaisun, on suunnitelma, ei speksi.
 
-**MITEN ei katoa.** Se kuuluu suunnitelmaan. Esimerkiksi tietokannan rakenteen päätät tai hyväksyt sinä, ennen kuin agentti koodaa.
+**MITEN ei katoa.** Pysyvät valinnat, kuten tietokanta ja kirjastot, kirjoitetaan ohjetiedostoon (`AGENTS.md`). Yhden ominaisuuden toteutus, kuten taulut ja kentät, sovitaan suunnitelmassa ennen koodia (työnkulun vaihe 3).
 
 ---
 
@@ -149,14 +149,15 @@ Huomaa, mitä puuttuu:
 ## Yksi skenaario kerrallaan
 
 ```text
-1. Kirjoita  →  2. Punainen  →  3. Agentti  →  4. Vihreä  →  5. Todista
+1. Kirjoita  →  2. Punainen  →  3. Suunnittele  →  4. Agentti  →  5. Vihreä  →  6. Todista
 ```
 
 1. **Kirjoita** yksi skenaario.
 2. **Punainen:** aja se. Näe sen epäonnistuvan.
-3. **Agentti:** pyydä agenttia läpäisemään se.
-4. **Vihreä:** aja kaikki testit.
-5. **Todista:** agentti ajaa sovelluksen ja käyttää sitä kuten käyttäjä. Se näyttää kuvakaappauksen tai komennon tulosteen. Sitten sinä katsot diffin ja committaat.
+3. **Suunnittele:** agentti ehdottaa lukutilassa, miten se toteuttaa skenaarion: tietokannan rakenne, rajapinnat, tiedostot. Sinä korjaat ja hyväksyt suunnitelman.
+4. **Agentti:** pyydä agenttia toteuttamaan suunnitelma ja läpäisemään skenaario.
+5. **Vihreä:** aja kaikki testit.
+6. **Todista:** agentti ajaa sovelluksen ja käyttää sitä kuten käyttäjä. Se näyttää kuvakaappauksen tai komennon tulosteen. Sitten sinä katsot diffin ja committaat.
 
 **Valmis tarkoittaa todistettua, ei agentin sanomaa.**
 
