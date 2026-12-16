@@ -100,9 +100,6 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 - **Mikään ei mene punaiselle.** Agentti voi tehdä väärin. Se ei tiedä sitä eikä kerro sitä.
 - **Speksi erkaantuu koodista.** Kun koodi muuttuu, teksti vanhenee. Kukaan ei huomaa sitä.
 
-> *Proosaspeksi on prompti, jossa on enemmän sanoja.*
-> — tiivistys Spec Kit -kokeiluista
-
 ---
 
 ## Kirjoita speksi suoritettavana skenaariona
@@ -250,6 +247,5 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 - Simon Willison: *Not all AI-assisted programming is vibe coding (but vibe coding rocks)* (2025). <https://simonwillison.net/2025/Mar/19/vibe-coding/>
 - Kent Beck: "80 % valmis palkanlaskenta on 0 % palkanlaskennasta"; havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
-- Gojko Adzic, Birgitta Böckeler, Colin Eberhardt: Spec Kit -kokeilut, Farleyn tiivistämänä.
 - Martin Fowler: *GivenWhenThen*. <https://martinfowler.com/bliki/GivenWhenThen.html>
 - Thariq Shihipar: *Using Claude Code: The unreasonable effectiveness of HTML* (2026). <https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/>
