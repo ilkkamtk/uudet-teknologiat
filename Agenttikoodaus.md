@@ -2,8 +2,6 @@
 
 **Kerro tarkasti, mitä haluat. Todenna, että sait sen.**
 
-Lähteet: Addy Osmani, *How to write a good spec for AI agents* (2026) · Dave Farley, *Modern Software Engineering* (2026)
-
 ---
 
 ## Tämän luennon jälkeen osaat
@@ -16,9 +14,9 @@ Lähteet: Addy Osmani, *How to write a good spec for AI agents* (2026) · Dave F
 
 ## Koodin tuottaminen ei ole enää pullonkaula
 
-- **Koodia syntyy enemmän, valmista työtä ei juuri.** Agenttien kanssa koodia tulee 44 % enemmän. Valmiita tehtäviä tulee vain noin 14 % enemmän. (Harvard, Chen & Stratton 2026, 655 yritystä)
+- **Koodia syntyy enemmän, valmista työtä ei juuri.** Agenttien kanssa koodia tulee 44 % enemmän. Valmiita tehtäviä tulee vain noin 14 % enemmän.
 - **Katselmointi on uusi pullonkaula.** PR odottaa ja on katselmoinnissa 56 % pidempään.
-- **Puolivalmis ei kelpaa.** 80 % valmis palkanlaskenta on käytännössä 0 % palkanlaskennasta (Kent Beck).
+- **Puolivalmis ei kelpaa.** 80 % valmis palkanlaskenta on käytännössä 0 % palkanlaskennasta.
 
 **Uusi kysymys: kuinka nopeasti tiedät, että koodi toimii oikein?**
 
@@ -32,25 +30,17 @@ Lähteet: Addy Osmani, *How to write a good spec for AI agents* (2026) · Dave F
 | **2. Todenna** | Tarkista, että sait sen. | Agentti voi muuttaa enemmän kuin pyysit. Vanha toiminta voi rikkoutua. |
 | **3. Etene pienin askelin** | Huomaa virhe ajoissa. | Iso muutos piilottaa tärkeät muutokset kohinaan. |
 
-**AI muuttaa vain yhtä asiaa: koodin tuottamisen hintaa. Nämä kolme ongelmaa jäävät sinulle.**
+**AI nopeuttaa koodin kirjoittamista. Työ siirtyy kirjoittamisesta todentamiseen. Nämä kolme ongelmaa jäävät sinulle.**
 
 ---
 
-## Kaksi lähdettä, kaksi näkökulmaa
+## Hyvä speksi agentille
 
-**Addy Osmani**
-- Speksi on agentin konteksti.
-- Pidä speksi lyhyenä ja jäsenneltynä.
-- Anna yksi tehtävä kerrallaan.
-- Aseta selvät rajat.
-
-**Dave Farley**
-- Speksin pitää olla suoritettava.
-- Markdown-speksi erkaantuu koodista.
-- Ihminen omistaa hyväksymistestit.
-- Yksi skenaario kerrallaan.
-
-**Käytämme molempia: Osmani kertoo, mitä agentti tarvitsee. Farley kertoo, mikä on totuuden lähde.**
+- **Speksi on agentin konteksti.** Pidä se lyhyenä ja jäsenneltynä.
+- **Speksin pitää olla suoritettava.** Markdown-speksi erkaantuu koodista.
+- **Ihminen omistaa hyväksymistestit.** Ne ovat totuuden lähde.
+- **Aseta selvät rajat.**
+- **Yksi tehtävä, yksi skenaario kerrallaan.**
 
 ---
 
@@ -85,7 +75,7 @@ Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Kuusi aluetta:
 
 **Yksisuuntainen vai kaksisuuntainen ovi?** Jos `git revert` ei peru tekoa, agentti kysyy ensin.
 
-GitHubin analyysissä yleisin hyödyllinen raja oli: älä koskaan committaa salaisuuksia.
+Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 ---
 
@@ -111,7 +101,7 @@ GitHubin analyysissä yleisin hyödyllinen raja oli: älä koskaan committaa sal
 - **Speksi erkaantuu koodista.** Kun koodi muuttuu, teksti vanhenee. Kukaan ei huomaa sitä.
 
 > *Proosaspeksi on prompti, jossa on enemmän sanoja.*
-> — Farleyn tiivistys Spec Kit -kokeiluista (Adzic, Böckeler, Eberhardt)
+> — tiivistys Spec Kit -kokeiluista
 
 ---
 
@@ -172,7 +162,6 @@ Huomaa, mitä puuttuu:
 ## Suojaa hyväksymistestit agentilta
 
 🔒 **Agentit poistavat epäonnistuvia testejä, jotta testit menevät läpi.**
-Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 
 1. Pidä hyväksymistestit paikassa, jota agentti ei voi muokata.
 2. Käsittele jokainen testin muutos sopimuksen muutoksena. Ihminen hyväksyy sen.
@@ -190,8 +179,6 @@ Kent Beck ja Emily Bache ovat havainneet saman ongelman.
 
 Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testissä: punainen ensin.
 
-Lähde: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer CODE 2026.
-
 ---
 
 ## Pienet askeleet ja koodin lukeminen
@@ -205,7 +192,7 @@ Lähde: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer CODE 2026.
 - Suoritettava speksi tekee lukemisesta valinnan, ei pakkoa.
 - Lue tarkemmin, kun riski on suuri.
 - Lue tarkimmin se, mitä ei voi perua: migraatiot, poistot, julkaisut.
-- Älä committaa koodia, jota et osaa selittää (Simon Willison).
+- Älä committaa koodia, jota et osaa selittää.
 
 ---
 
@@ -220,7 +207,7 @@ Lähde: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer CODE 2026.
 
 **Täydennä**
 1. **Deterministiset tarkistukset ensin:** lintterit, tyyppitarkistus, kääntäjä. Mutaatiotestaus löytää testien aukot.
-2. **Erillinen arvioija:** tuore konteksti, eli uusi sessio tai toinen malli. Agentit arvioivat omaa työtään liian myönteisesti (Anthropic 2026). LLM-katselmointi täydentää tarkistuksia, ei korvaa niitä.
+2. **Erillinen arvioija:** tuore konteksti, eli uusi sessio tai toinen malli. Agentit arvioivat omaa työtään liian myönteisesti. LLM-katselmointi täydentää tarkistuksia, ei korvaa niitä.
 3. **Rajat** ohjetiedostoon, **katselmointi** ihmiselle.
 
 ---
@@ -229,8 +216,8 @@ Lähde: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer CODE 2026.
 
 | Kerros | Luonne | Sisältö |
 |---|---|---|
-| **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, rakenne, tyyli, rajat. (Osmani) |
-| **2. Hyväksymisskenaariot** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. (Farley) |
+| **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, rakenne, tyyli, rajat. |
+| **2. Hyväksymisskenaariot** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. |
 | **3. Suunnitelma** | Kertakäyttöinen | Yhden featuren muistiinpano. Ei ylläpidetä, joten se ei vanhene. |
 | **4. Automaattiset tarkistukset** | Kasvaa jokaisesta korjauksesta | Lint, tyypit, testit, hookit. |
 
@@ -253,3 +240,8 @@ Lähde: Lauren Tan, *All Code Is Slop (Except Mine)*, AI Engineer CODE 2026.
 - Lauren Tan: *All Code Is Slop (Except Mine)*. AI Engineer CODE 2026 (puhe).
 - Anthropic: *Harness design for long-running application development* (2026). <https://www.anthropic.com/engineering/harness-design-long-running-apps>
 - Fiona Chen & James Stratton (Harvard): *Artificial Intelligence in the Firm: Bottlenecks in Software Production*. Työpaperi, versio 19.11.2026. <https://fion.ac/jellyfish.pdf>
+- GitHub: *How to write a great agents.md: Lessons from over 2,500 repositories* (2025). <https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/>
+- Simon Willison: *Not all AI-assisted programming is vibe coding (but vibe coding rocks)* (2025). <https://simonwillison.net/2025/Mar/19/vibe-coding/>
+- Kent Beck: "80 % valmis palkanlaskenta on 0 % palkanlaskennasta"; havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
+- Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
+- Gojko Adzic, Birgitta Böckeler, Colin Eberhardt: Spec Kit -kokeilut, Farleyn tiivistämänä.
