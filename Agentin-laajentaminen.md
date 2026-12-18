@@ -37,7 +37,7 @@
 
 ## Ohje vai pakote
 
-| ✍️ Ohje: agentti voi ohittaa | 🔒 Pakote: agentti ei voi ohittaa |
+| Ohje: agentti voi ohittaa | Pakote: agentti ei voi ohittaa |
 |---|---|
 | Ohjetiedosto | Hook |
 | Skill | Lint, tyypit, testit |
@@ -80,7 +80,7 @@ Katso tarkemmin: [Agenttikoodaus: hyvät käytännöt](Agenttikoodaus.md).
 - **Kuvaus ratkaisee.** Jos kuvaus on epämääräinen, agentti ei löydä skilliä oikealla hetkellä.
 - **Valmis vai oma?** Valmis skill tuo tietoa, esimerkiksi [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance). Oma skill tuo projektin menettelyn, esimerkiksi [tarinasta-testeiksi](skills/tarinasta-testeiksi/SKILL.md).
 
-⚠️ **Valmis skill on vieraan kirjoittama ohje agentille.** Asenna vain tunnetuilta julkaisijoilta. Lue `SKILL.md` ennen käyttöä.
+**Valmis skill on vieraan kirjoittama ohje agentille.** Asenna vain tunnetuilta julkaisijoilta. Lue `SKILL.md` ennen käyttöä.
 
 ---
 

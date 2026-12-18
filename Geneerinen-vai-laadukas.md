@@ -17,11 +17,11 @@
 | Vaihe | Mitä tapahtuu | Seuraus |
 |---|---|---|
 | **Esikoulutus** | Malli lukee valtavan määrän koodia ja tekstiä internetistä. | Se oppii, millaista tavallinen koodi on. |
-| **Jälkikoulutus** | Mallia palkitaan ratkaisuista, jotka voidaan tarkistaa, esimerkiksi kun testit menevät läpi. | Se oppii tuottamaan toimivaa koodia. |
+| **Jälkikoulutus** | Mallia palkitaan ratkaisuista, jotka läpäisevät tarkistuksen, esimerkiksi testit. | Se oppii tuottamaan toimivaa koodia. |
 
 **Tulos ei ole internetin keskiarvo.** Se on pätevää ja tavanomaista koodia.
 
-Mallien tarkkoja koulutustietoja ei julkaista. Periaate on silti sama kaikissa koodausmalleissa.
+Mallien tarkkoja koulutustietoja ei julkaista. Periaate on silti sama useimmissa koodausmalleissa.
 
 ---
 
@@ -39,7 +39,7 @@ Mallien tarkkoja koulutustietoja ei julkaista. Periaate on silti sama kaikissa k
 
 ## Missä agentti on vahva, missä heikko
 
-| ✅ Vahva | ⚠️ Heikko |
+| Vahva | Heikko |
 |---|---|
 | Tavalliset CRUD-toiminnot | Suorituskykykriittinen koodi |
 | Testien kirjoittaminen | Rinnakkaisuus ja ajoitusongelmat |
@@ -58,7 +58,7 @@ Mallien tarkkoja koulutustietoja ei julkaista. Periaate on silti sama kaikissa k
 - **Agentti sanoo, että työ on valmis.** Se ei tiedä, mitä se ei tiedä.
 - **Ratkaisu on tuttu.** Se on yleisin ratkaisu, joten se näyttää järkevältä myös sinusta.
 
-**Valmis tarkoittaa todistettua, ei agentin sanomaa.**
+**Työ on valmis vasta, kun se on todistettu. Agentin sana ei riitä.**
 
 ---
 
@@ -93,10 +93,10 @@ Mallien tarkkoja koulutustietoja ei julkaista. Periaate on silti sama kaikissa k
 
 ## Anna esimerkki, älä kuvausta
 
-| ❌ Kuvaus | ✅ Esimerkki |
-|---|---|
-| "Tee rajapinta projektin tyyliin." | "Tee tuotteiden rajapinta samalla tavalla kuin `src/api/asiakkaat.ts`." |
-| Agentti arvaa, mitä "projektin tyyli" tarkoittaa. | Agentti näkee virheenkäsittelyn, nimeämisen ja rakenteen. |
+- **Kuvaus (huono):** "Tee rajapinta projektin tyyliin."
+  - Agentti arvaa, mitä "projektin tyyli" tarkoittaa.
+- **Esimerkki (hyvä):** "Tee tuotteiden rajapinta samalla tavalla kuin `src/api/asiakkaat.ts`."
+  - Agentti näkee virheenkäsittelyn, nimeämisen ja rakenteen.
 
 **Yksi hyvä esimerkki projektista ohjaa enemmän kuin sivu ohjeita.**
 
@@ -127,8 +127,8 @@ test('haku 100 000 tuotteesta kestää alle 50 ms', () => {
 
 | | Tavanomainen tehtävä | Harvinainen tai vaativa tehtävä |
 |---|---|---|
-| **Pieni riski** | Testit ja nopea diffin silmäily. | Testit, ja lue koodi. |
-| **Suuri riski** | Testit, ja lue koodi tarkasti. | Mitattavat vaatimukset, erillinen arvioija ja tarkka lukeminen. Harkitse, kirjoitatko kriittisen osan itse. |
+| **Pieni riski** | Testit ja nopea diffin silmäily. | Testit ja koodin lukeminen. |
+| **Suuri riski** | Testit ja tarkka koodin lukeminen. | Mitattavat vaatimukset, erillinen arvioija ja tarkka lukeminen. Harkitse, kirjoitatko kriittisen osan itse. |
 
 Suuri riski tarkoittaa esimerkiksi rahaa, henkilötietoja, tietoturvaa tai toimia, joita ei voi perua.
 
@@ -138,7 +138,7 @@ Suuri riski tarkoittaa esimerkiksi rahaa, henkilötietoja, tietoturvaa tai toimi
 
 1. **Et osaa kuvata tavoitetta.** Jos et osaa kirjoittaa speksiä, agentti ei voi osua siihen.
 2. **Et pysty tarkistamaan tulosta.** Jos et ymmärrä koodia, et voi hyväksyä sitä.
-3. **Oppiminen on tavoite.** Opiskelijana tarvitset taidon arvioida agentin koodia. Se syntyy vain kirjoittamalla koodia itse.
+3. **Opit uutta tai pidät taitoa yllä.** Jokainen kehittäjä tarvitsee taidon arvioida agentin koodia. Taito syntyy ja pysyy vain kirjoittamalla koodia itse.
 
 **Älä committaa koodia, jota et osaa selittää.**
 
@@ -150,7 +150,7 @@ Suuri riski tarkoittaa esimerkiksi rahaa, henkilötietoja, tietoturvaa tai toimi
 2. **Ohjauksen kanssa:** tee sama uudessa istunnossa. Anna nyt:
    - esimerkkitiedosto projektista
    - hyväksymiskriteerit
-   - suorituskykytesti, jossa on raja-arvo.
+   - suorituskykytesti, jossa on raja-arvo
 3. **Vertaa:** kumpi on nopeampi? Kumpi noudattaa projektin tyyliä? Kummassa on enemmän virheitä?
 4. **Kirjaa:** mikä ohje muutti tulosta eniten?
 

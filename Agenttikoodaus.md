@@ -70,7 +70,7 @@ Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Seitsemän aluetta:
 
 ## Aseta rajat kolmella tasolla
 
-| ✅ Aina | ❓ Kysy ensin | ❌ Ei koskaan |
+| Aina | Kysy ensin | Ei koskaan |
 |---|---|---|
 | Aja testit ennen committia. | Lisää uusi riippuvuus. | Committaa salaisuuksia tai avaimia. |
 | Noudata projektin koodityyliä. | Aja tietokantamigraatio. | Muokkaa hyväksymistestejä. |
@@ -103,7 +103,7 @@ Yleisin hyödyllinen raja: älä koskaan committaa salaisuuksia.
 
 Valmiin skillin asennusohje on skillin omalla sivulla (linkit taulukossa). Oma skill on kansio, jossa on `SKILL.md`. VS Code löytää sen kansiosta `.github/skills/`, Claude Code kansiosta `.claude/skills/`.
 
-⚠️ **Valmis skill on vieraan kirjoittama ohje agentille.** Asenna vain tunnetuilta julkaisijoilta. Lue `SKILL.md` ennen käyttöä.
+**Valmis skill on vieraan kirjoittama ohje agentille.** Asenna vain tunnetuilta julkaisijoilta. Lue `SKILL.md` ennen käyttöä.
 
 **Skill on silti ohje, ei tarkistus.** Sääntö, jonka on pakko pitää, kuuluu lintiin tai testiin.
 
@@ -212,7 +212,7 @@ Copilot kysyy luvan, ennen kuin se muokkaa tarinoita tai testejä. Asetus ei est
 }
 ```
 
-Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
+Agentti ei voi muokata tarinoita. Jokaisesta testin muutoksesta kysytään lupa sinulta.
 
 **Asetukset eivät riitä yksin.** Automaattinen hyväksyntä (esim. `/yolo`) ohittaa kyselyt, eivätkä asetukset estä terminaalikomentoja. Varmista CI:ssä (kalvo "Suojaa hyväksymistestit agentilta").
 
@@ -233,7 +233,7 @@ Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
 
 ## Kirjoita testi ennen koodia, ei jälkeen
 
-| ❌ Koodi ensin, testit sitten | ✅ Testi ensin, koodi sitten |
+| Koodi ensin, testit sitten | Testi ensin, koodi sitten |
 |---|---|
 | Agentti kirjoittaa koodin. Sitten se kirjoittaa testit koodista. Testit vahvistavat vain, että koodi tekee sen, mitä se jo tekee. | Sinä määrittelet tavoitteen tarinana. Agentti tekee siitä testit. Sinä hyväksyt ne ennen koodia. Testit mittaavat, saitko sen, mitä halusit. |
 
@@ -260,7 +260,7 @@ Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
 5. **Vihreä:** aja kaikki testit.
 6. **Todista:** agentti ajaa sovelluksen ja käyttää sitä kuten käyttäjä. Se näyttää kuvakaappauksen tai komennon tulosteen. Sitten sinä katsot diffin ja committaat.
 
-**Valmis tarkoittaa todistettua, ei agentin sanomaa.** Jos tarina on iso, toteuta yksi kriteeri kerrallaan.
+**Työ on valmis vasta, kun se on todistettu. Agentin sana ei riitä.** Jos tarina on iso, toteuta yksi kriteeri kerrallaan.
 
 **Miksi punainen ensin?** Epäonnistuva testi todistaa, että speksi pystyy huomaamaan väärän vastauksen. Testi, joka on aina vihreä, ei todista mitään.
 
@@ -268,7 +268,7 @@ Agentti ei voi muokata tarinoita. Jokainen testin muutos kysyy sinulta luvan.
 
 ## Suojaa hyväksymistestit agentilta
 
-🔒 **Agentit poistavat epäonnistuvia testejä, jotta testit menevät läpi.**
+**Agentit poistavat epäonnistuvia testejä, jotta testit menevät läpi.**
 
 1. Pidä hyväksymistestit paikassa, jota agentti ei voi muokata.
 2. Käsittele jokainen testin muutos sopimuksen muutoksena. Ihminen hyväksyy sen.
@@ -301,7 +301,7 @@ jobs:
 
 ## Muuta toistuva korjaus tarkistukseksi
 
-| ❌ Rivi ohjetiedostoon | ✅ Lint-sääntö, tyyppi tai testi |
+| Heikko: rivi ohjetiedostoon | Vahva: lint-sääntö, tyyppi tai testi |
 |---|---|
 | "Älä käytä any-tyyppiä." Agentti voi lukea sen ja ohittaa sen. | Lint-sääntö `no-explicit-any`. Build menee punaiselle. |
 
@@ -348,7 +348,7 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 |---|---|---|
 | **1. Ohjetiedosto** | Pysyvä, lyhyt | Komennot, tekniikka, rakenne, tyyli, rajat. |
 | **2. Tarinat ja hyväksymistestit** | Totuuden lähde | Ihmisen omistamat, suoritettavat, agentilta suojatut. |
-| **3. Suunnitelma** | Kertakäyttöinen | Yhden featuren muistiinpano. Ei ylläpidetä, joten se ei vanhene. |
+| **3. Suunnitelma** | Kertakäyttöinen | Yhden featuren muistiinpano. Sitä ei ylläpidetä, joten se ei vanhene. |
 | **4. Automaattiset tarkistukset** | Kasvaa jokaisesta korjauksesta | Lint, tyypit, testit, hookit. |
 
 ---
