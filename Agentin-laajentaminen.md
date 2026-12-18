@@ -61,7 +61,7 @@
 
 - Komennot, tekniikka, rakenne, tyyli, Git, rajat.
 - **Joka rivi maksaa joka istunnossa.** Pitkä ohjetiedosto syö kontekstia ja heikentää noudattamista.
-- **Pitkä tarkoittaa yli 200:aa riviä.** Claude Coden dokumentaatio suosittaa alle 200 riviä per ohjetiedosto. Pienessä projektissa riittää usein 30–60 riviä.
+- **Pitkä tarkoittaa yli 200 riviä.** Claude Coden dokumentaatio suosittaa alle 200 riviä per ohjetiedosto.
 - **Testi jokaiselle riville:** tarvitseeko agentti tätä jokaisessa tehtävässä? Jos ei, rivi kuuluu skilliin tai tarkistukseen.
 - Siirrä pitkät menettelyt skilleiksi ja pakolliset säännöt tarkistuksiksi.
 
@@ -106,10 +106,10 @@ Agentti yrittää muokata tiedostoa  →  hook tarkistaa  →  sallii tai estä�
 - **Hook voi estää toiminnon.** Agentti saa syyn ja joutuu muuttamaan suuntaa.
 - **Hook on tiedosto projektissa.** Se tallennetaan repoon, joten se koskee koko tiimiä.
 
-**Tarvitsetko hookin?** Useimmiten et. Lint, testit ja CI riittävät useimpiin projekteihin. Hook kannattaa, kun:
+**Tarvitsetko hookin?** Useimmiten et: lint, testit ja CI riittävät. Hook kannattaa, kun:
 - agentti toistaa saman virheen, vaikka ohjetiedosto kieltää sen
 - haluat palautteen heti agentin työn aikana etkä vasta CI:ssä
-- virhettä on vaikea perua, esimerkiksi hyväksyttyjen testien muokkaus tai `git push --force`.
+- virhettä on vaikea perua, esimerkiksi hyväksyttyjen testien muokkaus tai `git push --force`
 
 ---
 
@@ -149,7 +149,7 @@ if (muokkaus && testeihin) {
 
 **3. Kokeile:** pyydä agenttia muuttamaan testiä. Agentin pitää saada kielto.
 
-Agent hooks on VS Codessa esikatseluvaiheessa. Työtilan pitää olla luotettu (trusted).
+Agent hooks -ominaisuus on VS Codessa esikatseluvaiheessa. Työtilan pitää olla luotettu (trusted).
 
 ---
 
@@ -258,7 +258,7 @@ Käyttö: *"Käytä arvioija-aliagenttia …"* tai `@agent-arvioija`.
 ## Harjoitus: paketoi toistuvat korjaukset
 
 1. **Kerää** kolme asiaa, joista korjaat agenttia toistuvasti omassa projektissasi.
-2. **Päätä** jokaiselle mekanismi. Perustele valinta kysymyksillä "Mihin tämä kuuluu?".
+2. **Päätä** jokaiselle mekanismi. Perustele valinta Mihin tämä kuuluu? -kalvon kysymyksillä.
 3. **Toteuta** ne: rivi ohjetiedostoon, skill, lint-sääntö tai hook.
 4. **Todista**, että ne toimivat. Riko sääntö tarkoituksella ja näe, että agentti tai tarkistus huomaa sen.
 
