@@ -104,6 +104,11 @@ Agentti yrittää muokata tiedostoa  →  hook tarkistaa  →  sallii tai estä�
 - **Hook voi estää toiminnon.** Agentti saa syyn ja joutuu muuttamaan suuntaa.
 - **Hook on tiedosto projektissa.** Se tallennetaan repoon, joten se koskee koko tiimiä.
 
+**Tarvitsetko hookin?** Useimmiten et. Lint, testit ja CI riittävät useimpiin projekteihin. Hook kannattaa, kun:
+- agentti toistaa saman virheen, vaikka ohjetiedosto kieltää sen
+- haluat palautteen heti agentin työn aikana etkä vasta CI:ssä
+- virhettä on vaikea perua, esimerkiksi hyväksyttyjen testien muokkaus tai `git push --force`.
+
 ---
 
 ## Hook VS Codessa: estä hyväksyttyjen testien muokkaus
