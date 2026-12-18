@@ -96,14 +96,80 @@ Katso tarkemmin: [MCP-luento](mcp.md).
 ## Hook: koodi, joka ajetaan aina
 
 ```text
-Agentti muokkaa tiedostoa  →  hook ajaa lintin ja testit  →  virheet takaisin agentille
+Agentti yrittää muokata tiedostoa  →  hook tarkistaa  →  sallii tai estää
 ```
 
 - **Hook ei ole pyyntö.** Se on skripti, jonka työkalu ajaa tietyssä tapahtumassa.
-- **Esimerkkejä:** aja lint jokaisen muokkauksen jälkeen. Estä muokkaus `tests/`-kansioon. Estä `git push --force`.
-- **Hook voi estää toiminnon.** Silloin agentti saa virheilmoituksen ja joutuu korjaamaan suuntaa.
+- **Tapahtumia ovat esimerkiksi** "ennen työkalun käyttöä" ja "työkalun käytön jälkeen".
+- **Hook voi estää toiminnon.** Agentti saa syyn ja joutuu muuttamaan suuntaa.
+- **Hook on tiedosto projektissa.** Se tallennetaan repoon, joten se koskee koko tiimiä.
 
-Hookit toimivat eri työkaluissa eri tavalla. Katso oman työkalusi dokumentaatio.
+---
+
+## Hook VS Codessa: estä hyväksyttyjen testien muokkaus
+
+**1. Rekisteröi hook:** `.github/hooks/suojaa-testit.json`
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      { "type": "command", "command": "node .github/hooks/suojaa-testit.cjs", "timeoutSec": 10 }
+    ]
+  }
+}
+```
+
+**2. Kirjoita skripti:** `.github/hooks/suojaa-testit.cjs`
+
+```js
+const fs = require('fs');
+const input = JSON.parse(fs.readFileSync(0, 'utf8'));   // VS Code antaa tapahtuman stdinissä
+
+const muokkaus = /edit|write|create|replace/i.test(input.toolName ?? '');
+const testeihin = /tests[\\/]/.test(JSON.stringify(input.toolArgs ?? {}));
+
+if (muokkaus && testeihin) {
+  console.log(JSON.stringify({
+    permissionDecision: 'deny',
+    permissionDecisionReason: 'Hyväksyttyjä testejä ei saa muokata. Pyydä ihmistä.',
+  }));
+} else {
+  console.log('{}');   // ei päätöstä: normaali käsittely
+}
+```
+
+**3. Kokeile:** pyydä agenttia muuttamaan testiä. Agentin pitää saada kielto.
+
+Agent hooks on VS Codessa esikatseluvaiheessa. Työtilan pitää olla luotettu (trusted).
+
+---
+
+## Hook Claude Codessa: aja lint jokaisen muokkauksen jälkeen
+
+`.claude/settings.json`
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "npx eslint . 1>&2 || exit 2" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- **`matcher`** valitsee työkalut: hook ajetaan vain tiedoston muokkauksen jälkeen.
+- **`1>&2 || exit 2`**: jos lint löytää virheitä, ne menevät agentille, ja agentti korjaa ne heti.
+- **Kokeile:** pyydä agenttia lisäämään `any`-tyyppi. Agentin pitää saada lint-virhe.
+
+Työkalujen hook-muodot eroavat toisistaan. Hook ei siirry suoraan VS Codesta Claude Codeen tai toisin päin.
 
 ---
 
@@ -115,8 +181,42 @@ Hookit toimivat eri työkaluissa eri tavalla. Katso oman työkalusi dokumentaati
 | **Arvioija** | Katselmoi koodin tuoreella kontekstilla. Ei puolustele omaa työtään. |
 | **Rinnakkaiset tehtävät** | Itsenäiset osatehtävät etenevät yhtä aikaa. |
 
-- **Aliagentti tietää vain sen, mitä sille kerrotaan.** Kirjoita tehtävänanto kuin kollegalle.
+**Helpoin tapa: pyydä promptissa.** Tiedostoa ei tarvita.
+
+> Käytä aliagenttia selvittämään, miten kirjautuminen toimii tässä projektissa. Älä muokkaa tiedostoja. Palauta tiedostopolut ja lyhyt selitys.
+
+- **Aliagentti tietää vain sen, mitä sille kerrotaan.** Kerro tavoite, tiedostot, saako se muokata ja mitä sen pitää palauttaa.
 - **Jokainen aliagentti maksaa.** Käytä, kun hyöty on selvä.
+
+---
+
+## Oma aliagentti: arvioija
+
+**VS Code:** `.github/agents/arvioija.agent.md`
+
+```markdown
+---
+name: Arvioija
+description: Katselmoi muutokset tuoreella kontekstilla. Etsii virheitä ja puuttuvia testejä. Ei muokkaa tiedostoja.
+tools: ['read', 'search']
+---
+Katselmoi sinulle annetut muutokset. Etsi virheellinen toiminta, käsittelemättömät virheet ja puuttuvat testit.
+Raportoi vain korjattavat löydökset: tiedosto, rivi ja syy. Älä muokkaa tiedostoja.
+```
+
+Käyttö: *"Käytä Arvioija-aliagenttia ja katselmoi tämän tarinan muutokset."*
+
+**Claude Code:** `.claude/agents/arvioija.md`, sama sisältö. Erot frontmatterissa:
+
+```yaml
+name: arvioija
+tools: Read, Grep, Glob
+```
+
+Käyttö: *"Käytä arvioija-aliagenttia …"* tai `@agent-arvioija`.
+
+- **`description` ratkaisee,** milloin pääagentti valitsee aliagentin.
+- **`tools` rajaa oikeudet.** Pelkkä ohje "älä muokkaa" ei estä muokkaamista. Työkalulista estää.
 
 ---
 
@@ -167,7 +267,7 @@ Hookit toimivat eri työkaluissa eri tavalla. Katso oman työkalusi dokumentaati
 
 ---
 
-## Lähteet
+## Lisätietoja
 
 - VS Code: *Use Agent Skills in VS Code*. <https://code.visualstudio.com/docs/agent-customization/agent-skills>
 - VS Code: *Hooks*. <https://code.visualstudio.com/docs/agent-customization/hooks>

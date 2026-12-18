@@ -197,7 +197,7 @@ projekti/
 }
 ```
 
-Copilot kysyy luvan, ennen kuin se muokkaa tarinoita tai testejä. Muokkausta ei voi estää kokonaan.
+Copilot kysyy luvan, ennen kuin se muokkaa tarinoita tai testejä. Asetus ei estä muokkausta kokonaan, mutta hook estää: katso [Hook VS Codessa](Agentin-laajentaminen.md#hook-vs-codessa-estä-hyväksyttyjen-testien-muokkaus).
 
 **Claude Code:** `.claude/settings.json`
 
