@@ -61,6 +61,8 @@
 
 - Komennot, tekniikka, rakenne, tyyli, Git, rajat.
 - **Joka rivi maksaa joka istunnossa.** Pitkä ohjetiedosto syö kontekstia ja heikentää noudattamista.
+- **Pitkä tarkoittaa yli 200:aa riviä.** Claude Coden dokumentaatio suosittaa alle 200 riviä per ohjetiedosto. Pienessä projektissa riittää usein 30–60 riviä.
+- **Testi jokaiselle riville:** tarvitseeko agentti tätä jokaisessa tehtävässä? Jos ei, rivi kuuluu skilliin tai tarkistukseen.
 - Siirrä pitkät menettelyt skilleiksi ja pakolliset säännöt tarkistuksiksi.
 
 Katso tarkemmin: [Agenttikoodaus: hyvät käytännöt](Agenttikoodaus.md).
@@ -280,6 +282,7 @@ Käyttö: *"Käytä arvioija-aliagenttia …"* tai `@agent-arvioija`.
 - VS Code: *Subagents*. <https://code.visualstudio.com/docs/agents/subagents>
 - Agent Skills -standardi. <https://agentskills.io>
 - Model Context Protocol. <https://modelcontextprotocol.io>
+- Claude Code: *Memory* (ohjetiedoston koko). <https://code.claude.com/docs/en/memory>
 - Claude Code: *Skills*. <https://code.claude.com/docs/en/skills>
 - Claude Code: *Hooks*. <https://code.claude.com/docs/en/hooks>
 - Claude Code: *Subagents*. <https://code.claude.com/docs/en/sub-agents>

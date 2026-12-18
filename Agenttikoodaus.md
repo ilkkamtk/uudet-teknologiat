@@ -64,6 +64,8 @@ Esimerkiksi `AGENTS.md` tai `CLAUDE.md` projektin juuressa. Seitsemän aluetta:
 | **Git** | Haarat, commit-viestit, PR:t. |
 | **Rajat** | Mitä agentti ei saa tehdä. |
 
+**Pidä se alle 200 rivin.** Ohjetiedosto ladataan joka istuntoon. Pitkä tiedosto syö kontekstia ja heikentää noudattamista.
+
 ---
 
 ## Aseta rajat kolmella tasolla
@@ -374,4 +376,5 @@ Riko koodi tarkoituksella. Näe tarkistus punaisena. Sama periaate kuin testiss�
 - Emily Bache: havainnot agenteista, jotka poistavat testejä. Farleyn videon mukaan.
 - Google Chrome: *Modern Web Guidance*. <https://developer.chrome.com/docs/modern-web-guidance>
 - Anthropic: *frontend-design* (Agent Skill). <https://github.com/anthropics/skills/tree/main/skills/frontend-design>
+- Claude Code: *Memory* (ohjetiedoston koko). <https://code.claude.com/docs/en/memory>
 - Thariq Shihipar: *Using Claude Code: The unreasonable effectiveness of HTML* (2026). <https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/>
