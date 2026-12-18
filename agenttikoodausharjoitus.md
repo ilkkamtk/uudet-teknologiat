@@ -53,38 +53,32 @@ Kirjoita nämä ohjetiedoston (`AGENTS.md`) Tekniikka-kohtaan. Ne ovat pysyvät 
 
 ## Käyttäjätarinat
 
-Kopioi tarinat tiedostoon `docs/kayttajatarinat.md`. Tarkenna kriteerejä tarvittaessa ja lisää omia. Tarinat ovat sinun, eikä agentti saa muokata niitä.
+Kirjoita tarinat itse tiedostoon `docs/kayttajatarinat.md`. Tarinat ovat sinun, eikä agentti saa muokata niitä.
 
-**Tarina 1: Äänestäjän tunnistus**
+**Runko:**
 
-**Äänestäjänä** haluan, että sovellus tunnistaa minut kamerasta, **jotta** voin äänestää kirjautumatta.
+```markdown
+**Tarina [numero]: [ominaisuuden nimi]**
 
-- Kun kamerakuvassa on kasvot, joita ei ole tietokannassa, sovellus tallentaa niiden tunnisteen ja siirtyy äänestykseen.
-- Kun kasvot löytyvät tietokannasta, äänestykseen ei pääse, ja käyttäjälle näytetään ohje: "Olet jo äänestänyt."
-- Kasvoista tallennetaan vain numeerinen tunniste (descriptor), ei kuvaa.
+**[Rooli]na** haluan [tehdä jotain], **jotta** [saavutan hyödyn].
 
-**Tarina 2: Äänestäminen eleellä**
+**Hyväksymiskriteerit:**
+- Kun [tilanne], sovellus [tekee jotain].
+- Kun [virhetilanne], sovellus [estää jotain] ja näyttää ohjeen: "[ohjeteksti]".
+```
 
-**Äänestäjänä** haluan antaa ääneni peukalolla, **jotta** äänestäminen on nopeaa.
+**Ohjeita:**
 
-- Peukku ylös valitsee positiivisen äänen. Peukku alas valitsee negatiivisen.
-- Valittu ääni näkyy näytöllä ennen tallennusta.
-- Valintaa voi vaihtaa ennen tallennusta.
-- Etusormi ylös tallentaa valitun äänen. Jos ääntä ei ole valittu, ele ei tee mitään.
+1. **Kirjoita vähintään neljä tarinaa.** Sovelluksen kulku yllä auttaa löytämään ne.
+2. **Mieti, kuka käyttää sovellusta.** Sovelluksella on ainakin kaksi roolia: äänestäjä ja ylläpitäjä.
+3. **Kirjoita jokaiseen tarinaan 2–4 kriteeriä.** Jokaisesta kriteeristä tulee yksi testi tai käsin tehtävä tarkistus.
+4. **Kirjoita myös virhetilanteet.** Mitä tapahtuu, kun kasvot ovat jo tietokannassa? Entä kun käyttäjä yrittää tallentaa ennen kuin on valinnut äänen?
+5. **Mieti peruuttamattomat toiminnot.** Jos jokin poistaa dataa, millainen kriteeri suojaa vahingolta?
+6. **Kerro MITÄ, älä MITEN.** Kirjoita, mitä käyttäjä näkee ja kokee. Älä kirjoita komponenttien, funktioiden tai tietokantataulujen nimiä.
 
-**Tarina 3: Tulokset**
-
-**Järjestäjänä** haluan nähdä tulokset, **jotta** tiedän, miten äänestys meni.
-
-- Etusivulla näkyvät positiivisten ja negatiivisten äänten määrät.
-- Määrät ovat ajan tasalla aina, kun etusivu avataan.
-
-**Tarina 4: Nollaus**
-
-**Järjestäjänä** haluan tyhjentää äänet ja kasvot, **jotta** voin aloittaa uuden äänestyksen.
-
-- Nollaus kysyy vahvistuksen ennen kuin mitään poistetaan.
-- Nollauksen jälkeen ääniä ja kasvoja on 0.
+**Tarkista ennen kuin jatkat:**
+- Voiko jokaisen kriteerin todentaa? Jos et keksi, miten sen tarkistaisi, kriteeri on liian epämääräinen.
+- Onko jokaisessa tarinassa "jotta"-osa? Se kertoo, miksi ominaisuus on olemassa.
 
 ---
 
@@ -153,4 +147,4 @@ Esimerkki on koodattu käsin, ei agentilla. Katso sitä vasta, kun oma versiosi 
 - Miten agentin tekemä rakenne eroaa käsin tehdystä?
 - Kumpi on helpompi testata?
 
-Esimerkki ei toteuta kaikkia yllä olevia kriteerejä. Esimerkiksi se ei näytä ohjetta, jos henkilö on jo äänestänyt.
+Esimerkki ei ole täydellinen. Etsi siitä kohdat, joita omat kriteerisi kattavat mutta esimerkki ei.
